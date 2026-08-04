@@ -1,172 +1,928 @@
-/* ----------------------------------------------------
-   1. STREAMLIT HEADER & SIDEBAR TOGGLE FIX
-   ---------------------------------------------------- */
-/* Hide deployment button, menu, footer, and decoration while keeping the sidebar toggle available */
-.stDeployButton,
-#MainMenu,
-footer,
-[data-testid="stDecoration"] {
-    display: none !important;
-    visibility: hidden !important;
-}
+/* ================================================================
+   AGRIASSIST AI — AWARD-WINNING STYLESHEET
+   Tamil Nadu Agriculture Scheme Assistant
+   ================================================================ */
 
-/* Header container transparent */
-header[data-testid="stHeader"] {
-    background: transparent !important;
-}
+/* ── 1. GOOGLE FONTS ──────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
 
-/* KEEP TOGGLE CONTROL VISIBLE IN TOP LEFT */
-[data-testid="stSidebarCollapseButton"], 
-[data-testid="collapsedControl"],
-[data-testid="stSidebarCollapsedControl"] {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    position: fixed !important;
-    top: 0.75rem !important;
-    left: 0.75rem !important;
-    z-index: 1000000 !important;
-}
+    /* ── 2. STREAMLIT CHROME ──────────────────────────────────────── */
+    .stDeployButton, #MainMenu, footer,
+    [data-testid="stToolbar"],
+    [data-testid="stHeaderActionElements"],
+    [data-testid="stStatusWidget"],
+    [data-testid="stDecoration"] {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
 
-/* TOGGLE BUTTON STYLING */
-[data-testid="stSidebarCollapseButton"] button, 
-[data-testid="collapsedControl"] button,
-[data-testid="stSidebarCollapsedControl"] button,
-button[aria-label="Expand sidebar"],
-button[aria-label="Collapse sidebar"] {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    border-radius: 8px !important;
-    padding: 6px !important;
-    cursor: pointer !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
-}
+    .stDeployButton,
+    .stDeployButton button,
+    button[aria-label^="Deploy"],
+    button[title^="Deploy"],
+    a[aria-label^="Deploy"],
+    a[title^="Deploy"],
+    a[href*="share.streamlit.io"],
+    a[href*="streamlit.io/cloud"] {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
 
-/* ICON SIZING */
-[data-testid="stSidebarCollapseButton"] svg, 
-[data-testid="collapsedControl"] svg,
-[data-testid="stSidebarCollapsedControl"] svg,
-button[aria-label="Expand sidebar"] svg,
-button[aria-label="Collapse sidebar"] svg {
-    width: 22px !important;
-    height: 22px !important;
-}
+    [data-testid="stToolbar"] .stDeployButton,
+    [data-testid="stHeaderActionElements"] .stDeployButton,
+    [data-testid="stToolbar"] button[aria-label^="Deploy"],
+    [data-testid="stHeaderActionElements"] button[aria-label^="Deploy"],
+    [data-testid="stToolbar"] button[title^="Deploy"],
+    [data-testid="stHeaderActionElements"] button[title^="Deploy"] {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
 
-.block-container { 
-    padding-top: 2rem !important; 
-    padding-left: 1.5rem !important;
-    padding-right: 1.5rem !important;
-}
+    header[data-testid="stHeader"] {
+        background: transparent !important;
+        height: 0 !important;
+    }
 
-/* ----------------------------------------------------
-   2. SELECTBOXES (COMPACT FIXED WIDTH)
-   ---------------------------------------------------- */
-[data-testid="stSelectbox"] {
-    max-width: 110px !important;
-    float: right !important;
-}
+    /* ── 3. SIDEBAR TOGGLE HIDDEN ─────────────────────────────────── */
+    [data-testid="stSidebarCollapseButton"],
+    [data-testid="collapsedControl"],
+    [data-testid="stSidebarCollapsedControl"],
+    button[aria-label="Expand sidebar"],
+    button[aria-label="Collapse sidebar"],
+    button[aria-label="Open sidebar"],
+    button[aria-label="Close sidebar"] {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
 
-div[data-baseweb="select"] {
-    width: 100% !important;
-}
+    /* ── 4. LAYOUT ────────────────────────────────────────────────── */
+    .block-container {
+        padding-top: 0.9rem !important;
+        padding-left: 1.4rem !important;
+        padding-right: 1.4rem !important;
+        max-width: 1440px !important;
+    }
 
-div[data-baseweb="select"] > div {
-    border-radius: 8px !important;
-    padding: 0px 4px !important;
-    height: 38px !important;
-    font-size: 0.88rem !important;
-}
+    * {
+        box-sizing: border-box;
+    }
 
-/* ----------------------------------------------------
-   3. QUICK PROMPT BUTTONS
-   ---------------------------------------------------- */
-.stButton > button {
-    width: 100% !important;
-    border-radius: 8px !important;
-    padding: 0.5rem 0.75rem !important;
-    font-size: 0.9rem !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-}
+    .stApp, .stMarkdown, button, input, textarea {
+        font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+    }
 
-/* Sidebar toggle button */
-.sidebar-toggle-btn {
-    width: 42px !important;
-    min-width: 42px !important;
-    padding: 0.35rem 0.4rem !important;
-    border-radius: 8px !important;
-    margin-top: 0.1rem !important;
-}
+    h1, h2, h3, .hero-title, .brand-name, .hdr-main {
+        font-family: 'Poppins', 'Inter', sans-serif !important;
+    }
 
-[data-testid="stSidebarCollapsedControl"],
-[data-testid="stSidebarCollapseButton"],
-button[aria-label="Open sidebar"],
-button[aria-label="Close sidebar"],
-button[aria-label="Expand sidebar"],
-button[aria-label="Collapse sidebar"] {
-    display: inline-flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-}
+    /* ── 5. KEYFRAME ANIMATIONS ───────────────────────────────────── */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0; transform: translateY(22px);
+        }
 
-/* ----------------------------------------------------
-   4. CHAT INPUT
-   ---------------------------------------------------- */
-[data-testid="stBottom"] {
-    background-color: transparent !important;
-    border-top: none !important;
-    padding-bottom: 2rem !important;
-}
+        to {
+            opacity: 1; transform: translateY(0);
+        }
+    }
 
-[data-testid="stBottom"] > div {
-    background-color: transparent !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-}
+    @keyframes fadeInLeft {
+        from {
+            opacity: 0; transform: translateX(-18px);
+        }
 
-[data-testid="stChatInput"] {
-    max-width: 900px !important;
-    width: 100% !important;
-    margin: 0 auto !important;
-    border-radius: 12px !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
-}
+        to {
+            opacity: 1; transform: translateX(0);
+        }
+    }
 
-[data-testid="stChatInput"] textarea::placeholder {
-    color: #94a3b8 !important;
-}
+    @keyframes fadeInRight {
+        from {
+            opacity: 0; transform: translateX(18px);
+        }
 
-/* ----------------------------------------------------
-   5. CHAT MESSAGES & EXPANDER STYLING
-   ---------------------------------------------------- */
-[data-testid="stChatMessage"] {
-    border-radius: 10px;
-}
+        to {
+            opacity: 1; transform: translateX(0);
+        }
+    }
 
-[data-testid="stExpander"] details summary {
-    border-radius: 8px !important;
-}
+    @keyframes floatUpDown {
+        0%, 100% {
+            transform: translateY(0px);
+        }
 
-[data-testid="stExpander"] details summary p,
-[data-testid="stExpander"] details summary svg {
-    font-weight: 600 !important;
-}
+        50% {
+            transform: translateY(-8px);
+        }
+    }
 
-[data-testid="stExpander"] details summary:hover p,
-[data-testid="stExpander"] details summary:hover svg {
-    color: #38bdf8 !important;
-    fill: #38bdf8 !important;
-}
+    @keyframes gradientFlow {
+        0% {
+            background-position: 0% 50%;
+        }
 
-.source-badge {
-    padding: 4px 8px;
-    border-radius: 6px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    display: inline-block;
-    margin-right: 5px;
-}
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    @keyframes marqueeScroll {
+        0% {
+            transform: translateX(0);
+        }
+
+        100% {
+            transform: translateX(-33.33%);
+        }
+    }
+
+    @keyframes pulseGlow {
+        0%, 100% {
+            box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.4);
+        }
+
+        50% {
+            box-shadow: 0 0 0 8px rgba(63, 185, 80, 0);
+        }
+    }
+
+    @keyframes shimmerLoad {
+        0% {
+            background-position: -1000px 0;
+        }
+
+        100% {
+            background-position: 1000px 0;
+        }
+    }
+
+    @keyframes scaleIn {
+        from {
+            opacity: 0; transform: scale(0.92);
+        }
+
+        to {
+            opacity: 1; transform: scale(1);
+        }
+    }
+
+    @keyframes spinSlow {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* ── 6. GLOBAL BACKGROUND GRADIENT OVERLAY ───────────────────── */
+    .stApp::before {
+        content: "";
+        position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+        pointer-events: none; z-index: -1;
+        background-image: radial-gradient(ellipse at 5% 15%, rgba(63, 185, 80, 0.05) 0%, transparent 45%),
+        radial-gradient(ellipse at 95% 80%, rgba(153, 27, 27, 0.05) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 50%, rgba(210, 153, 34, 0.025) 0%, transparent 55%);
+    }
+
+    /* ── 7. SIDEBAR BRAND ─────────────────────────────────────────── */
+    .sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 2px 8px;
+        animation: fadeInLeft 0.5s ease;
+    }
+
+    .tn-logo-wrap {
+        width: 58px; height: 58px;
+        display: flex; align-items: center; justify-content: center;
+        border-radius: 14px;
+        background: linear-gradient(135deg, rgba(63, 185, 80, 0.18), rgba(63, 185, 80, 0.08));
+        border: 1px solid rgba(63, 185, 80, 0.3);
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+    }
+
+    .tn-logo-wrap:hover {
+        transform: scale(1.06);
+    }
+
+    .brand-info {
+        overflow: hidden;
+    }
+
+    .brand-name {
+        font-size: 1.1rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        background: linear-gradient(135deg, #3fb950, #ffd54f);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1.2;
+    }
+
+    .brand-sub {
+        font-size: 0.7rem;
+        line-height: 1.5;
+        margin-top: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .sidebar-sep {
+        height: 1px;
+        margin: 10px 0;
+        border: none;
+    }
+
+    /* ── 8. WEATHER WIDGET ────────────────────────────────────────── */
+    .weather-widget {
+        border-radius: 14px;
+        padding: 12px 14px;
+        margin: 8px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        animation: scaleIn 0.4s ease;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .weather-widget:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    .w-left {
+        display: flex; align-items: center; gap: 10px;
+    }
+
+    .w-icon {
+        font-size: 2rem; animation: floatUpDown 3s ease-in-out infinite;
+    }
+
+    .w-temp {
+        font-size: 1.35rem; font-weight: 700; line-height: 1;
+    }
+
+    .w-loc {
+        font-size: 0.7rem; margin-top: 2px;
+    }
+
+    .w-right {
+        display: flex; flex-direction: column; gap: 3px;
+    }
+
+    .w-det {
+        font-size: 0.7rem;
+    }
+
+    .w-good {
+        color: #3fb950 !important; font-weight: 600;
+    }
+
+    /* ── 9. CROP SEASON PANEL ─────────────────────────────────────── */
+    .season-panel {
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin: 8px 0;
+        animation: fadeInUp 0.5s ease;
+    }
+
+    .season-title {
+        font-size: 0.8rem; font-weight: 700;
+        margin-bottom: 10px; opacity: 0.9;
+        color: inherit !important;
+    }
+
+    .season-row {
+        display: flex; flex-direction: column; gap: 3px;
+    }
+
+    .s-badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 0.72rem; font-weight: 600;
+        margin-bottom: 3px;
+    }
+
+    .s-badge.kharif {
+        background: rgba(63, 185, 80, 0.15); color: #3fb950; border: 1px solid rgba(63, 185, 80, 0.3);
+    }
+
+    .s-badge.rabi {
+        background: rgba(210, 153, 34, 0.15); color: #d29922; border: 1px solid rgba(210, 153, 34, 0.3);
+    }
+
+    .s-crops {
+        font-size: 0.7rem; padding-left: 4px; line-height: 1.5;
+    }
+
+    /* ── 10. SIDEBAR SECTION LABELS ───────────────────────────────── */
+    .section-label {
+        font-size: 0.72rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.1em;
+        opacity: 0.55; margin: 8px 0 6px 2px;
+    }
+
+    .no-chats {
+        font-size: 0.8rem; opacity: 0.45;
+        text-align: center; padding: 12px 0;
+    }
+
+    /* ── 11. CAPABILITIES PANEL ───────────────────────────────────── */
+    .cap-section {
+        padding: 4px 0;
+    }
+
+    .cap-title {
+        font-size: 0.72rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.1em;
+        opacity: 0.55; margin-bottom: 8px;
+    }
+
+    .cap-item {
+        font-size: 0.78rem; padding: 4px 0;
+        opacity: 0.8; transition: opacity 0.2s;
+    }
+
+    .cap-item:hover {
+        opacity: 1;
+    }
+
+    /* ── 12. SELECTBOXES ──────────────────────────────────────────── */
+    /* No global max-width — sidebar selectbox uses full column width */
+
+    div[data-baseweb="select"] > div {
+        border-radius: 10px !important;
+        padding: 0 8px !important;
+        height: 38px !important;
+        font-size: 0.85rem !important;
+        transition: border-color 0.2s !important;
+    }
+
+    div[data-baseweb="select"] > div:hover {
+        border-color: #3fb950 !important;
+    }
+
+    /* Compact header controls (lang selector only) */
+    [data-testid="stHorizontalBlock"] [data-testid="stSelectbox"] {
+        max-width: 140px !important;
+    }
+
+    /* ── 13. HEADER BAR ───────────────────────────────────────────── */
+    .hdr-logo {
+        display: flex; align-items: center; justify-content: center;
+        padding-top: 6px;
+        animation: fadeInLeft 0.5s ease;
+    }
+
+    .hdr-logo img {
+        filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+    }
+
+    .hdr-title-wrap {
+        padding: 6px 0 0 8px;
+        animation: fadeInUp 0.5s ease;
+    }
+
+    .hdr-main {
+        font-size: 1.05rem; font-weight: 700;
+        letter-spacing: -0.01em; line-height: 1.25;
+        background: linear-gradient(135deg, #3fb950 0%, #ffd54f 50%, #f85149 100%);
+        background-size: 200% 200%;
+        animation: gradientFlow 5s ease infinite;
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .hdr-sub {
+        font-size: 0.74rem; margin-top: 2px; opacity: 0.65;
+    }
+
+    /* ── 14. ANNOUNCEMENT BANNER ──────────────────────────────────── */
+    .announce-bar {
+        border-radius: 10px;
+        padding: 9px 0;
+        margin: 10px 0 14px;
+        overflow: hidden;
+        font-size: 0.8rem; font-weight: 500;
+        box-shadow: 0 4px 18px rgba(153, 27, 27, 0.3);
+    }
+
+    .announce-ticker {
+        display: inline-block;
+        white-space: nowrap;
+        animation: marqueeScroll 30s linear infinite;
+        padding-left: 100%;
+    }
+
+    /* ── 15. HERO SECTION ─────────────────────────────────────────── */
+    .hero-section {
+        border-radius: 22px;
+        padding: 30px 36px;
+        margin: 0 0 22px;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        overflow: hidden;
+        position: relative;
+        animation: scaleIn 0.5s ease;
+    }
+
+    /* Floating watermark pattern */
+    .hero-section::after {
+        content: "🌾🌿🌱🌾🌿🌱🌾🌿🌱";
+        position: absolute;
+        bottom: -12px; right: -10px;
+        font-size: 3rem; opacity: 0.045;
+        letter-spacing: 8px;
+        transform: rotate(-12deg);
+        pointer-events: none; user-select: none;
+        line-height: 1;
+    }
+
+    .hero-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .hero-left {
+        flex: 1;
+        animation: fadeInLeft 0.6s ease;
+    }
+
+    .hero-right {
+        flex-shrink: 0;
+    }
+
+    .farmer-float {
+        animation: floatUpDown 4s ease-in-out infinite;
+        filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.35));
+    }
+
+    /* ── 16. TRUST BADGES ─────────────────────────────────────────── */
+    .trust-row {
+        display: flex; flex-wrap: wrap; gap: 8px;
+        margin-bottom: 18px;
+    }
+
+    .trust-badge {
+        padding: 5px 13px;
+        border-radius: 20px;
+        font-size: 0.77rem; font-weight: 600;
+        display: inline-flex; align-items: center; gap: 4px;
+        transition: transform 0.2s ease;
+        animation: fadeInUp 0.5s ease;
+        cursor: default;
+    }
+
+    .trust-badge:hover {
+        transform: translateY(-2px); animation: pulseGlow 1.5s ease infinite;
+    }
+
+    /* ── 17. HERO TYPOGRAPHY ──────────────────────────────────────── */
+    .hero-title {
+        font-size: 1.85rem !important;
+        font-weight: 900 !important;
+        line-height: 1.2 !important;
+        margin: 0 0 14px !important;
+        letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+        font-size: 0.9rem;
+        line-height: 1.7;
+        margin-bottom: 22px;
+        max-width: 500px;
+    }
+
+    .hero-stats {
+        display: flex; align-items: center;
+        gap: 18px; flex-wrap: wrap;
+    }
+
+    .stat {
+        display: flex; flex-direction: column; align-items: center;
+    }
+
+    .stat-n {
+        font-size: 1.5rem; font-weight: 800; color: #3fb950;
+        line-height: 1;
+    }
+
+    .stat-l {
+        font-size: 0.68rem; margin-top: 2px;
+        text-transform: uppercase; letter-spacing: 0.06em;
+    }
+
+    .stat-pipe {
+        font-size: 1.5rem; opacity: 0.18;
+    }
+
+    /* ── 18. SECTION HEADERS ──────────────────────────────────────── */
+    .section-hdr {
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.95rem; font-weight: 700;
+        margin: 18px 0 10px;
+        display: flex; align-items: center; gap: 6px;
+    }
+
+    /* ── 19. BUTTONS (Cards, Suggestions, Quick Prompts) ──────────── */
+    .stButton > button {
+        width: 100% !important;
+        border-radius: 14px !important;
+        padding: 12px 14px !important;
+        font-size: 0.875rem !important;
+        font-weight: 500 !important;
+        text-align: left !important;
+        white-space: pre-wrap !important;
+        overflow: hidden !important;
+        line-height: 1.55 !important;
+        transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+        cursor: pointer !important;
+        background: var(--app-button-bg) !important;
+        border: 1px solid var(--app-button-border) !important;
+        color: var(--app-button-text) !important;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12) !important;
+    }
+
+    .stButton > button:hover {
+        transform: translateY(-3px) scale(1.01) !important;
+        box-shadow: 0 8px 28px rgba(63, 185, 80, 0.22) !important;
+        background: var(--app-button-hover-bg) !important;
+    }
+
+    .stButton > button:active {
+        transform: translateY(-1px) scale(1.0) !important;
+    }
+
+    /* Theme toggle pill button */
+    [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:last-child .stButton > button {
+        border-radius: 22px !important;
+        padding: 7px 16px !important;
+        font-weight: 600 !important;
+        font-size: 0.88rem !important;
+        text-align: center !important;
+        border: 1.5px solid rgba(63, 185, 80, 0.5) !important;
+        background: rgba(63, 185, 80, 0.08) !important;
+        color: inherit !important;
+        transition: all 0.25s ease !important;
+        white-space: nowrap !important;
+    }
+
+    [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:last-child .stButton > button:hover {
+        background: rgba(63, 185, 80, 0.18) !important;
+        transform: scale(1.04) !important;
+        box-shadow: 0 4px 16px rgba(22, 196, 45, 0.25) !important;
+    }
+
+    /* Sidebar action buttons (rename ✏️ / delete 🗑️) — compact square */
+    [data-testid="stSidebar"] [data-testid="stHorizontalBlock"] .stButton > button {
+        min-height: 38px !important;
+        height: 38px !important;
+        padding: 7px 8px !important;
+        border-radius: 10px !important;
+        font-size: 0.96rem !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+        opacity: 0.9;
+        transition: opacity 0.2s, background 0.2s, border-color 0.2s, transform 0.15s !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stHorizontalBlock"] .stButton > button:hover {
+        opacity: 1 !important;
+        color: inherit !important;
+        transform: translateY(-1px) scale(1.04) !important;
+        border-color: rgba(63, 185, 80, 0.7) !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:first-child .stButton > button {
+        justify-content: flex-start !important;
+        padding-left: 12px !important;
+        font-size: 0.84rem !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:not(:first-child) .stButton > button {
+        width: 38px !important;
+        min-width: 38px !important;
+        padding: 0 !important;
+        font-size: 1.05rem !important;
+    }
+
+    /* New Chat button accent */
+    div[data-testid="stSidebar"] .stButton:first-of-type > button {
+        background: linear-gradient(135deg, rgba(63, 185, 80, 0.18), rgba(63, 185, 80, 0.08)) !important;
+        border-color: rgba(63, 185, 80, 0.45) !important;
+        font-weight: 600 !important;
+        transition: all 0.22s ease !important;
+    }
+
+    div[data-testid="stSidebar"] .stButton:first-of-type > button:hover {
+        background: linear-gradient(135deg, rgba(63, 185, 80, 0.28), rgba(63, 185, 80, 0.15)) !important;
+        color: inherit !important;
+        transform: translateY(-2px) !important;
+    }
+
+    /* ── 20. QUICK PROMPTS LABEL ──────────────────────────────────── */
+    .quick-label {
+        font-size: 0.76rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.08em;
+        margin: 14px 0 6px;
+        color: inherit !important;
+    }
+
+    .section-hdr, .quick-label, .cap-item, .section-label, .hero-desc, .hero-title, .stat-l, .hdr-sub {
+        color: inherit !important;
+    }
+
+    /* ── 21. CHAT INPUT ───────────────────────────────────────────── */
+    [data-testid="stBottom"],
+    [data-testid="stBottom"] > div,
+    [data-testid="stBottom"] > div > div,
+    section[data-testid="stBottom"] {
+        background: transparent !important;
+        background-color: transparent !important;
+        border-top: none !important;
+        padding-bottom: 1.35rem !important;
+        box-shadow: none !important;
+    }
+
+    /* Compact premium prompt bar */
+    [data-testid="stChatInput"] {
+        max-width: 840px !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        min-height: 58px !important;
+        border-radius: 20px !important;
+        padding: 6px 8px 6px 18px !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        backdrop-filter: blur(14px) !important;
+        -webkit-backdrop-filter: blur(14px) !important;
+        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16),
+        0 1px 0 rgba(255, 255, 255, 0.08) inset !important;
+        transition: box-shadow 0.28s ease, transform 0.24s ease, border-color 0.24s ease !important;
+    }
+
+    [data-testid="stChatInput"]:focus-within {
+        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.2),
+        0 0 0 3px rgba(63, 185, 80, 0.16) !important;
+        transform: translateY(-2px) !important;
+    }
+
+    [data-testid="stChatInput"] > div {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    [data-testid="stChatInput"] textarea {
+        min-height: 42px !important;
+        height: 42px !important;
+        padding: 9px 8px 9px 0 !important;
+        font-size: 0.95rem !important;
+        line-height: 1.45 !important;
+        border-radius: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        resize: none !important;
+        overflow-y: hidden !important;
+    }
+
+    [data-testid="stChatInput"] button {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        border-radius: 13px !important;
+        margin: 0 !important;
+        background: linear-gradient(135deg, #15803d, #22c55e) !important;
+        color: #001c22 !important;
+        border: 1px solid rgba(255, 255, 255, 0.18) !important;
+        box-shadow: 0 6px 16px rgba(21, 128, 61, 0.3) !important;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
+    }
+
+    [data-testid="stChatInput"] button:hover {
+        transform: translateY(-1px) scale(1.04) !important;
+        filter: brightness(1.08) !important;
+        box-shadow: 0 8px 20px rgba(21, 128, 61, 0.42) !important;
+    }
+
+    [data-testid="stChatInput"] button svg {
+        color: #ffffff !important;
+        fill: #ffffff !important;
+        stroke: #ffffff !important;
+    }
+
+    /* ── 22. CHAT MESSAGES ────────────────────────────────────────── */
+    [data-testid="stChatMessage"] {
+        border-radius: 16px !important;
+        padding: 16px 18px !important;
+        margin: 6px 0 !important;
+        animation: fadeInUp 0.3s ease !important;
+        transition: box-shadow 0.2s !important;
+    }
+
+    [data-testid="stChatMessage"]:hover {
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14) !important;
+    }
+
+    /* ── 23. EXPANDER ─────────────────────────────────────────────── */
+    [data-testid="stExpander"] details summary {
+        padding: 8px 14px !important;
+        transition: background 0.2s !important;
+    }
+
+    [data-testid="stExpander"] details summary:hover p,
+    [data-testid="stExpander"] details summary:hover svg {
+        color: #3fb950 !important;
+        fill: #3fb950 !important;
+    }
+
+    /* ── 24. SOURCE BADGE ─────────────────────────────────────────── */
+    .source-badge {
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 0.78rem; font-weight: 600;
+        display: inline-block;
+        margin-right: 6px; margin-bottom: 4px;
+    }
+
+    /* ── 25. COPY BUTTON ──────────────────────────────────────────── */
+    .copy-btn {
+        border-radius: 8px;
+        padding: 4px 12px;
+        font-size: 0.76rem;
+        cursor: pointer;
+        opacity: 0.55;
+        transition: opacity 0.2s, transform 0.2s, border-color 0.2s, color 0.2s;
+        margin-top: 8px;
+        font-family: 'Inter', sans-serif;
+        border-width: 1px; border-style: solid;
+        display: inline-block;
+    }
+
+    .copy-btn:hover {
+        opacity: 1; transform: translateY(-1px);
+    }
+
+    /* ── 26. TEXT INPUT ───────────────────────────────────────────── */
+    /* Compact sidebar search box */
+    [data-testid="stSidebar"] [data-testid="stTextInput"] {
+        margin: 0 0 4px 0 !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stTextInput"] > div {
+        min-height: unset !important;
+    }
+
+    [data-testid="stTextInput"] input {
+        border-radius: 10px !important;
+        font-size: 0.82rem !important;
+        padding: 5px 10px !important;
+        height: 34px !important;
+        transition: border-color 0.2s !important;
+    }
+
+    [data-testid="stTextInput"] input::placeholder {
+        color: #64748b !important;
+        opacity: 1 !important;
+        -webkit-text-fill-color: #64748b !important;
+    }
+
+    [data-testid="stTextInput"] input:focus {
+        border-color: #3fb950 !important;
+        box-shadow: 0 0 0 3px rgba(63, 185, 80, 0.18) !important;
+    }
+
+    /* ── 27. SCROLLBAR ────────────────────────────────────────────── */
+    ::-webkit-scrollbar {
+        width: 5px; height: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        opacity: 0.8;
+    }
+
+    /* ── 28. STAGGERED CARD ANIMATION ─────────────────────────────── */
+    .stButton:nth-child(1) > button {
+        animation: fadeInUp 0.38s ease 0.04s both;
+    }
+
+    .stButton:nth-child(2) > button {
+        animation: fadeInUp 0.38s ease 0.08s both;
+    }
+
+    .stButton:nth-child(3) > button {
+        animation: fadeInUp 0.38s ease 0.12s both;
+    }
+
+    .stButton:nth-child(4) > button {
+        animation: fadeInUp 0.38s ease 0.16s both;
+    }
+
+    .stButton:nth-child(5) > button {
+        animation: fadeInUp 0.38s ease 0.20s both;
+    }
+
+    .stButton:nth-child(6) > button {
+        animation: fadeInUp 0.38s ease 0.24s both;
+    }
+
+    /* ── 29. HR DIVIDER ───────────────────────────────────────────── */
+    hr {
+        border: none !important;
+        height: 1px !important;
+        background: linear-gradient(90deg, transparent, rgba(63, 185, 80, 0.35), transparent) !important;
+        margin: 10px 0 !important;
+    }
+
+    /* ── 30. MOBILE RESPONSIVE ────────────────────────────────────── */
+    @media (max-width: 768px) {
+        .block-container {
+            padding-left: 0.7rem !important; padding-right: 0.7rem !important;
+        }
+
+        .hero-inner {
+            flex-direction: column;
+        }
+
+        .hero-right {
+            display: none;
+        }
+
+        .hero-title {
+            font-size: 1.3rem !important;
+        }
+
+        .hero-section {
+            padding: 18px 16px !important;
+        }
+
+        .hero-stats {
+            gap: 10px;
+        }
+
+        .hdr-main {
+            font-size: 0.88rem;
+        }
+
+        .trust-badge {
+            font-size: 0.7rem; padding: 3px 9px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .trust-row {
+            gap: 5px;
+        }
+
+        .stat-n {
+            font-size: 1.2rem;
+        }
+
+        .announce-bar {
+            font-size: 0.72rem;
+        }
+    }
+
+    /* ── 31. ACCESSIBILITY: HIGH CONTRAST FOCUS ───────────────────── */
+    .stButton > button:focus-visible {
+        outline: 2px solid #3fb950 !important;
+        outline-offset: 2px !important;
+    }
+
+    [data-testid="stChatInput"]:focus-visible {
+        outline: 2px solid #3fb950 !important;
+    }
